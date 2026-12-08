@@ -638,7 +638,7 @@ def match_rules(
     total_weight = sum(weight for _, weight in frames)
     section_score = _section_scores(top_sections)
     native_by_rule = _native_evidence_by_rule(frames, total_weight)
-    hits = []
+    hits: list[dict[str, Any]] = []
 
     def score_of(token: str) -> float:
         direct = section_score.get(token)

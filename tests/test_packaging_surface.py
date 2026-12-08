@@ -51,7 +51,7 @@ def test_release_zip_carries_its_build_record_beside_it() -> None:
 
 
 def test_shipped_packages_declare_their_type_information() -> None:
-    # The package is mypy strict and every module is annotated, but a wheel
+    # The package is ty check and every module is annotated, but a wheel
     # without the PEP 561 marker is untyped to its consumers: an installed
     # apm_suite silently resolves to Any under a downstream type check, which
     # is the opposite of what the annotations are for. The marker only ships if

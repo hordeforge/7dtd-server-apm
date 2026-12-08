@@ -32,8 +32,8 @@ repos:
         language: system
         pass_filenames: false
         types: [python]
-      - id: mypy
-        name: mypy strict (make typecheck)
+      - id: ty
+        name: ty check (make typecheck)
         entry: make typecheck
         language: system
         pass_filenames: false

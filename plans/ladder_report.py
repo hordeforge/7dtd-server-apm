@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from apm_suite.paths import apm_root
 
 root = apm_root()
-rows = []
+rows: list[dict[str, Any]] = []
 for session in sorted(root.glob("session_*")):
     workload = session / "workload.json"
     if not workload.is_file():

@@ -169,7 +169,7 @@ def test_cli_version_flag_works_without_subcommand() -> None:
     assert result.exit_code == 0
     assert __version__ in result.stdout
     # Every command exposes a one-line summary for the top-level help listing.
-    commands = get_command(app).commands  # type: ignore[attr-defined]
+    commands = get_command(app).commands  # ty: ignore[missing-attribute]
     for name in (
         "doctor",
         "capture",
@@ -4265,8 +4265,8 @@ def test_compare_rejects_mismatched_session_pairs(
 ) -> None:
     from apm_suite.analysis.compare import compare_sessions
 
-    a = _cmp_session(tmp_path, "cmp_guard_a", **kwargs_a)  # type: ignore[arg-type]
-    b = _cmp_session(tmp_path, "cmp_guard_b", **kwargs_b)  # type: ignore[arg-type]
+    a = _cmp_session(tmp_path, "cmp_guard_a", **kwargs_a)  # ty: ignore[invalid-argument-type]
+    b = _cmp_session(tmp_path, "cmp_guard_b", **kwargs_b)  # ty: ignore[invalid-argument-type]
     with pytest.raises(ValueError, match=message):
         compare_sessions(a, b)
 
@@ -6481,7 +6481,8 @@ def test_capture_sudo_probe_is_bounded(monkeypatch: pytest.MonkeyPatch) -> None:
     import subprocess as sp
 
     def fake_run(*args: object, **kwargs: object) -> object:
-        timeout = float(kwargs.get("timeout") or 0)  # type: ignore[arg-type]
+        timeout = kwargs.get("timeout")
+        assert isinstance(timeout, (float, int))
         assert timeout > 0, "sudo probe must pass a timeout"
         raise sp.TimeoutExpired(cmd="sudo", timeout=timeout)
 

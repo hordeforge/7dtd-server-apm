@@ -13,7 +13,7 @@ HEREDOC_START = re.compile(r"<<-?(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
 PYPROJECT = REPO / "pyproject.toml"
 LOCKFILE = REPO / "uv.lock"
 
-# The four Python roots mypy already gates. A manifest check that scans fewer
+# The four Python roots ty already gates. A manifest check that scans fewer
 # roots than the type gate would miss exactly the file a new dependency lands
 # in, so the two are held to the same list.
 PYTHON_ROOTS = ("tools", "scripts", "plans", "tests")
@@ -25,7 +25,7 @@ PYTHON_ROOTS = ("tools", "scripts", "plans", "tests")
 # or it is dead weight on every install and every `uv sync`.
 NOT_IMPORTED_BY_DESIGN: dict[str, str] = {
     "hatchling": "PEP 517 build backend; the build frontend imports it, repo source never does",
-    "mypy": "console script run as `uv run mypy`, never imported by name",
+    "ty": "console script run as `uv run ty check`, never imported by name",
     "ruff": "console script run as `uv run ruff`, never imported by name",
     "pytest-cov": "pytest plugin discovered through its entry point, never imported by name",
     "types-psutil": "stub-only distribution; it types the psutil runtime dep and ships no module",

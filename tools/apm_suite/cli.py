@@ -9,7 +9,7 @@ import time
 from contextlib import suppress
 from enum import StrEnum
 from pathlib import Path
-from typing import Annotated, Any, NoReturn
+from typing import TYPE_CHECKING, Annotated, Any, NoReturn
 
 import typer
 from rich.console import Console
@@ -63,13 +63,16 @@ from .settings import DEFAULT_GAME_PORT, DEFAULT_TELNET_HOST, DEFAULT_TELNET_POR
 DEFAULT_BRIDGE_EXPORT_SECONDS = 30.0
 MAX_BRIDGE_EXPORT_SECONDS = 3600.0
 
+if TYPE_CHECKING:
+    from typer.core import MarkupMode
+
 # Rich help only where a terminal will render it. Redirected or piped, click's
 # plain formatter wins: `7dtd-server-apm capture --help | grep -- --seconds`
 # then returns the option instead of a box drawing and 100 columns of padding,
 # and help pasted into a doc or an issue keeps its line breaks. Typer picks
 # rich_markup_mode at import time, so the decision is made once here, before
 # the callback can touch stdio.
-_HELP_MARKUP: typer.core.MarkupMode | None = "rich" if sys.stdout.isatty() else None
+_HELP_MARKUP: MarkupMode | None = "rich" if sys.stdout.isatty() else None
 
 _EPILOG = """\
 SEVENDTD_TELNET_PASSWORD supplies the telnet password for capture and scenario
@@ -1391,8 +1394,9 @@ def scenario_matrix(
         # Fail before the cleanup telnet round-trip: a mistyped entry must not
         # run the previous experiment's world-wiping console command for
         # nothing (and must never reach the loadgen with junk values).
-        kwargs = _coerce_matrix_entry(entry, position)
+        kwargs = dict(_coerce_matrix_entry(entry, position))
         label = str(entry.get("label") or f"experiment-{position}")
+        kwargs["label"] = label
         if cleanup:
             # A failed cleanup must be visible: leftover entities from one
             # experiment silently inflate the next one's measurements.
@@ -1409,7 +1413,7 @@ def scenario_matrix(
                 game_port=game_port,
                 telnet_host=telnet_host,
                 telnet_port=telnet_port,
-                **{**kwargs, "label": label},
+                **kwargs,
             )
         except typer.Exit as stop:
             code = stop.exit_code or 0

@@ -3,7 +3,7 @@
 
 lint-html.sh hands vnu real template output by rendering a minimal fixture
 session with the suite's own reporting pipeline. Kept as a proper script file,
-not a shell heredoc, so ruff/format/mypy gate it like every other Python
+not a shell heredoc, so ruff/format/ty gate it like every other Python
 source in this repository.
 """
 

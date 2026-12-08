@@ -17,7 +17,7 @@ classifiers = [
 #   psutil  - per-process CPU/thread/memory accounting for the collectors;
 #             /proc parsing is Linux-version specific and easy to get wrong.
 #             The floor matches types-psutil: stubs and runtime on different
-#             majors would gate mypy against an API the install does not have.
+#             majors would gate ty against an API the install does not have.
 #   pydantic - the capture summary schema, validated at load so a bad field
 #             reads as unavailable instead of a downstream AttributeError.
 #   rich    - console output, markup escaping for untrusted collector text.
@@ -46,7 +46,7 @@ Changelog = "https://github.com/hordeforge/7dtd-server-apm/blob/main/CHANGELOG.m
 7dtd-server-apm = "apm_suite.cli:app"
 
 [dependency-groups]
-dev = ["mypy>=1.14,<3", "pytest>=8.3,<10", "pytest-cov>=6,<8", "ruff>=0.9,<1", "types-psutil>=7,<8"]
+dev = ["ty==1.3.0", "pytest>=8.3,<10", "pytest-cov>=6,<8", "ruff>=0.9,<1", "types-psutil>=7,<8"]
 
 [build-system]
 # The build backend is resolved in PEP 517 build isolation, so it is the one
@@ -123,43 +123,14 @@ ignore = [
 "tests/*" = ["S101"]
 
 
-[tool.mypy]
-python_version = "3.11"
-strict = true
-mypy_path = "tools"
-# Whole roots instead of a file allowlist: every Python file under these four
-# trees is type-checked, so a new module is covered by default rather than
-# silently escaping the gate until someone remembers to list it.
-files = ["tools", "scripts", "plans", "tests"]
-# Beyond strict: an unreachable branch usually means dead code or a type lie,
-# and these error codes are not part of strict. All four pass the tree clean
-# as of 2026-08-25; bare ignores were already banned de facto (every existing
-# ignore carries its error code).
-warn_unreachable = true
-enable_error_code = [
-  "ignore-without-code",
-  "possibly-undefined",
-  "redundant-self",
-  "deprecated",
-  # Added 2026-08-26, all three verified clean across tools/, scripts/, plans/:
-  # truthy-bool flags conditions on objects that are always truthy,
-  # redundant-expr flags comparisons a type already decides, and
-  # unimported-reveal catches reveal_type debug leftovers left unimported.
-  "truthy-bool",
-  "redundant-expr",
-  "unimported-reveal",
-  # Added 2026-09-28, all three verified clean across tools/, scripts/, plans/:
-  # mutable-override rejects a read-write override of a read-only base member
-  # (a frozen dataclass field, an abstract property), narrowed-type-not-subtype
-  # catches a branch that narrows to a type its declared type cannot hold, and
-  # unused-awaitable names a coroutine created where a plain function was
-  # expected, which mypy otherwise reports only at the first await.
-  "mutable-override",
-  "narrowed-type-not-subtype",
-  "unused-awaitable",
-]
-
 [tool.pytest.ini_options]
 pythonpath = ["tools"]
 testpaths = ["tools/apm_suite/tests", "tests"]
 addopts = "-q"
+
+[tool.ty.environment]
+python-version = "3.11"
+extra-paths = ["tools"]
+
+[tool.ty.src]
+include = ["tools", "scripts", "plans", "tests"]

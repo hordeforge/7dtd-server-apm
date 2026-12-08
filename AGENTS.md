@@ -32,10 +32,10 @@ Workspace root guide: [`hordeforge/.github` MODDING_BEST_PRACTICES.md](https://g
 ```bash
 uv sync --locked            # plain `uv sync` re-resolves and rewrites uv.lock
 uv run 7dtd-server-apm doctor
-make check                  # lint, shellcheck, HTML, WebMod, format, mypy, pytest, probes
+make check                  # lint, shellcheck, HTML, WebMod, format, ty, pytest, probes
 make check-ci               # the same minus check-bt; exactly what CI runs
 uv tool install pre-commit # not a project dep; hooks use language: system and call make
-pre-commit install         # commit-time ruff, format, mypy, shellcheck; pre-push adds webui/html/pytest
+pre-commit install         # commit-time ruff, format, ty, shellcheck; pre-push adds webui/html/pytest
 make bridge-build
 make bridge-install DS="/path/to/7 Days to Die Dedicated Server"
 make bridge-uninstall
@@ -130,3 +130,7 @@ Stock-server RE (narratives, Cecil dumps, wire and loop analysis) lives in
 [`../7dtd-engine-research/`](../7dtd-engine-research/), per the workspace rule
 of the same name. This repo owns host measurement, profiling, and budgeting.
 Method: [`re-methodology.md`](../7dtd-engine-research/docs/meta/re-methodology.md).
+
+## Python type checking
+
+Use `ty` for local Python type checking. Run `uvx ty check` on the relevant paths from the project root, or `uv run ty check` if the project already pins `ty`.

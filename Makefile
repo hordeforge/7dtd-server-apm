@@ -21,7 +21,7 @@ help:
 	@echo "  make lint-html      Nu HTML checker over rendered reports (needs bunx + java)"
 	@echo "  make lint-webui     tsc + oxlint + bundle freshness (needs bunx)"
 	@echo "  make format         ruff format tools/ scripts/ plans/ tests/   |   make format-check to verify"
-	@echo "  make typecheck      mypy strict"
+	@echo "  make typecheck      ty check"
 	@echo "  make check          full local gate = lint, lint-shell, lint-html, lint-webui, format-check, typecheck, test, check-bt"
 	@echo "  make check-ci       exactly what CI runs (= check minus check-bt)"
 	@echo "  make check-bt       bpftrace --dry-run over every probe (needs bpftrace + sudo -n; skips visibly)"
@@ -57,7 +57,7 @@ format:
 format-check:
 	$(UV) ruff format --check tools scripts plans tests
 typecheck:
-	$(UV) mypy
+	$(UV) ty check
 check: lint lint-shell lint-html lint-webui format-check typecheck test check-bt
 # CI variant: GitHub Actions runners cannot validate bpftrace probes (no host
 # kernel access), so check-bt stays a local gate.
@@ -106,7 +106,7 @@ sbom:
 	  -o $(ROOT)/dist/sbom-python.cdx.json
 	@echo "SBOM -> dist/sbom-python.txt + dist/sbom-python.cdx.json"
 clean:
-	rm -rf .mypy_cache .pytest_cache .ruff_cache .uv-cache .venv dist
+	rm -rf .pytest_cache .ruff_cache .uv-cache .venv dist
 	find tools -type d -name __pycache__ -prune -exec rm -rf {} +
 	find tools -type f -name '*.py[co]' -delete
 	rm -rf bridge/ApmBridge/bin bridge/ApmBridge/obj

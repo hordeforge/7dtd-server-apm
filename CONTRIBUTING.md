@@ -68,7 +68,7 @@ re-implementation of the logic.
 ## Gate
 
 ```bash
-make check        # lint, shellcheck, HTML, WebMod, format, mypy, tests, probes
+make check        # lint, shellcheck, HTML, WebMod, format, ty, tests, probes
 make check-ci     # the same minus check-bt, which is exactly what CI runs
 ```
 
