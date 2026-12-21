@@ -43,6 +43,11 @@ silently pass as healthy zeros.
 
 ## Changelog
 
+- **2026-12-21:** V3.5.0 (b16) target. Bridge hook specs re-checked against the V3.5.0 IL
+  tree; one live check on a stock V3.5.0 dedicated server resolved all 85 hook statuses
+  ([bridge/README.md](../bridge/README.md) -> Target build). The V3.5.0 error log format
+  adds `[context]` and a `SdtdErrorCodes` name between the level and the message; the
+  timestamp-prefix scrub and scrape filters still match it.
 - **2026-11-05:** V3.4.0 (b10) target. Bridge hook specs re-checked against the V3.4.0 IL
   tree; one live check on a stock V3.4.0 dedicated server resolved all 85 hook statuses
   ([bridge/README.md](../bridge/README.md) -> Target build).

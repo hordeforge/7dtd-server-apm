@@ -130,7 +130,11 @@ the first layer, not the only one: every text member is also scrubbed by
 content, and a line the game stamped with its console timestamp
 (`2026-08-23T10:00:00 4020.512 INF ...`) is dropped whatever the file is
 called, so an operator-attached console capture or chat log reaches a bundle
-with its player lines removed. JSONL members are not line-filtered: a record
+with its player lines removed. V3.5.0 adds `[context]` and a
+`SdtdErrorCodes` name between the level and the message on error and
+exception lines (for example `2026-12-21T16:37:10 37.822 EXC [Telnet]
+NetworkIOError: ...`); the timestamp prefix is unchanged, so the same rule
+cuts those lines too. JSONL members are not line-filtered: a record
 there is the tool's own structured telemetry, scrubbed field by field. Any
 other text file an operator drops into a session is bundled, so check the
 archive before sharing.

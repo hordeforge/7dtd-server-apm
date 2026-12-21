@@ -7,36 +7,41 @@ and the `apm` console/telnet command.
 
 ### Target build
 
-The bridge targets 7 Days to Die dedicated **V3.4.0 (b10)**. All 84 `Type:Method` section
-specs in `BridgeMod.cs` resolve in the V3.4.0 IL tree and in the b18 tree; with the frame
-hook that is 85 status keys. Four method bodies changed size between b18 and V3.4.0
-(`World:LetBlocksFall` 220 to 215 IL instructions, `ChunkManager:DetermineChunksToLoad` 456
-to 448, `World:AddFallingBlock` 38 to 36, `EntityAlive:MoveEntityHeaded` 292 to 229).
-Every declaration and the six chunk, map, and world-folder targets
-(`ChunkManager:SendChunksToClients`, `NetPackageChunk:Setup`, `NetPackageChunk:write`,
-`NetPackageMapChunks:Setup`, `NetPackageMapChunks:write`,
-`NetPackageWorldFolder:StartSendingPacketsToClient`) keep the same signature and IL size.
+The bridge targets 7 Days to Die dedicated **V3.5.0 (b16)**. All 84 `Type:Method` section
+specs in `BridgeMod.cs` resolve in the V3.5.0 IL tree; with the frame hook that is 85
+status keys. Seven method bodies changed size between b10 and V3.5.0
+(`ConnectionManager:Update` 213 to 263 IL instructions, `Explosion:AttackEntites` 680 to
+681, `ThreadManager:UpdateMainThreadTasks` 64 to 72, `ChunkManager:DetermineChunksToLoad`
+448 to 427, `VehicleManager:Update` 297 to 287, `DroneManager:Update` 305 to 295,
+`EntityAlive:updateCurrentBlockPosAndValue` 341 to 342). The
+`ChunkManager:DetermineChunksToLoad` shrink tracks V3.5.0 removing the per-chunk
+generation timestamp dictionary writes from the server streaming tick path; the section
+still times the remaining load-selection work. Every declaration and the six chunk, map,
+and world-folder targets (`ChunkManager:SendChunksToClients` 216,
+`NetPackageChunk:Setup` 31, `NetPackageChunk:write` 57, `NetPackageMapChunks:Setup` 13,
+`NetPackageMapChunks:write` 109, `NetPackageWorldFolder:StartSendingPacketsToClient` 38)
+keep the same signature and IL size, and the frame hook `GameManager:gmUpdate` stays 638.
 `EntityZombie` does not declare `OnUpdateLive`; the base `EntityHuman` does, so the deep
 spec names `EntityHuman` and Harmony patches the declaring method.
 
-**V3.4.0 live check (2026-11-05).** A stock V3.4.0 dedicated server loaded the bridge with
-`DeepMode` on and logged `ready version=3.3.0 hooks=85`; all 85 statuses were active, none
+**V3.5.0 live check (2026-12-21).** A stock V3.5.0 dedicated server loaded the bridge with
+`DeepMode` on and logged `ready version=3.4.0 hooks=85`; all 85 statuses were active, none
 missing. The host capture ingested the bridge snapshot, reported the game as
-`sha256 00a962dbbb5ef1bb454368322221f9eb4148dc2d548ed2b77244f9bda5ecc167`, with the
-`app_sim` layer collected and inside its budget. The two dynamic-mesh sections recorded zero
-calls: V3.4.0 removed
-every server-side call site and only the console starts the subsystem, so the hooks
-resolve and stay idle. Live overhead has not been re-measured on V3.4.0, so the overhead
-figure stays historical. Evidence (git-ignored):
-`.scratch/live-v340/evidence/apm-session/summary.json` sha256
-`b84f89ed36c5deb7ce5dc29e28b9354f273c4acb654827ba7010218b8e737955`,
-`.scratch/live-v340/evidence/apm-session/app/apm_app.json` sha256
-`c92fd1891f5a9930491b5be336e0d16184d507a21048841c3b248005611e10f2`, and the server log
-`.scratch/live-v340/evidence/server-output.log` sha256
-`68971058f773bad73bd492c91f7102cbcc271138046dd29397ede8a25ea89146`. Command:
+`sha256 1c29d6724fb11d904658e9b3a866243f160f1810b9e2a4d4d861612a48fe667a`, with the
+`app_sim` layer collected and inside its budget (score 40, budget 60); the capture exited
+0 and the audit was valid with 0 errors. The two dynamic-mesh sections recorded zero
+calls, matching V3.4.0 where every server-side call site was removed and only the console
+starts the subsystem, so the hooks resolve and stay idle. Live overhead has not been
+re-measured on V3.5.0, so the overhead figure stays historical. Evidence (git-ignored):
+`.scratch/live-v350/evidence/apm-session/summary.json` sha256
+`050da5206b98dca7de6cb66eea6a298ddc2f869fe0b1582d98febca9428e95e8`,
+`.scratch/live-v350/evidence/apm-session/app/apm_app.json` sha256
+`227ee016240eb0c79aaf16db47cfb8f8f706b76428b3cc2ec90b113c06131bc1`, and the server log
+`.scratch/live-v350/evidence/server-output.log` sha256
+`3198ddf10c1d54076232d96d34e598c2105c3dbd59d26d0e44a5c3a678b239d4`. Command:
 `./7DaysToDieServer.x86_64 -logfile server-output.log -batchmode -nographics -dedicated
 -configfile=serverconfig.live.xml` (ServerPort 27010, TelnetPort 8090), then
-`SEVENDTD_APM_DIR=.scratch/live-v340/apm uv run --locked 7dtd-server-apm capture --seconds
+`SEVENDTD_APM_DIR=.scratch/live-v350/apm uv run --locked 7dtd-server-apm capture --seconds
 60 --pid <server> --telnet-port 8090 --only all --reset-bridge`.
 
 It is also a native V3 WebDashboard plugin. `WebMod/` adds a direct **APM**
@@ -221,7 +226,7 @@ lacks managed `GC.GetTotalAllocatedBytes`; that API is only the fallback, and
 include tile-entity chunk load (`TileEntity.InstantiateFromRead`,
 `TileEntityFeatureData.InstantiateModule`) so serialization cost is measurable
 alongside the allocation churn it drives. Current schema `7dtd.apm.app.v3`,
-mod version 3.3.0.
+mod version 3.4.0.
 
 ```bash
 make bridge-build

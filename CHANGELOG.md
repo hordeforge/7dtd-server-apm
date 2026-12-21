@@ -41,6 +41,15 @@ and the next shipped bridge after 2.2.3 was 2.3.0.
 
 ## Unreleased - host CLI
 
+## 2.4.3 - host CLI - 2026-12-21
+
+- Retarget the documented build and the bridge verification notes to the V3.5.0 (b16)
+  dedicated build. No command, flag, session field, or analysis output changes.
+- Verify the console log parsing against the V3.5.0 error log format: error and exception
+  lines now carry `[context]` and a `SdtdErrorCodes` name between the level and the
+  message, while the ISO timestamp prefix is unchanged. The scrape cut and bundle scrub
+  match those lines; the tests pin the new shape so a later format drift is visible.
+
 ## 2.4.2 - host CLI - 2026-11-05
 
 - Retarget the documented build and the bridge verification notes to the V3.4.0 (b10)
@@ -458,6 +467,20 @@ major.
   SHA-256 work over every collected artifact at the end of a run.
 
 ## Unreleased - bridge mod
+
+## 3.4.0 - bridge mod - 2026-12-21
+
+Minor for the target-build move. The telemetry schema `7dtd.apm.app.v3` and the response
+contract are unchanged.
+
+- Retarget to 7 Days to Die dedicated V3.5.0 (b16). All 84 section specs and the frame
+  hook resolve on the new assembly; seven method bodies changed size, none of them a
+  chunk, map, or world-folder transfer target. `ChunkManager:DetermineChunksToLoad`
+  shrank from 448 to 427 IL instructions after the streaming tick path stopped writing
+  per-chunk generation timestamps.
+- The V3.5.0 error log format adds `[context]` and a `SdtdErrorCodes` name between the
+  level and the message. The timestamp prefix is unchanged, so the host log scrub and
+  scrape filters still match.
 
 ## 3.3.0 (tag v3.3.0) - bridge mod - 2026-11-05
 

@@ -1024,7 +1024,9 @@ def test_export_drops_server_console_lines_from_kept_text_members(tmp_path: Path
         "2026-08-23T10:00:00 4020.512 INF Player 'Alice' joined from 203.0.113.7\n"
         "World.TickEntities=41.2ms(x100,max=99.0)\n"
         "  2026-08-23T10:00:01 4021.0 INF <Alice> teleported\n"
-        "2026-08-23T10:00:02 4021.5 ERR orphan connection 198.51.100.9\n",
+        "2026-08-23T10:00:02 4021.5 ERR orphan connection 198.51.100.9\n"
+        "2026-12-21T16:37:10 37.822 EXC [Telnet] NetworkIOError: IOException "
+        "in TelnetClient 198.51.100.9\n",
         encoding="utf-8",
     )
 
@@ -1035,7 +1037,7 @@ def test_export_drops_server_console_lines_from_kept_text_members(tmp_path: Path
         assert "app/console_capture.log" in archive.namelist()  # kept, scrubbed
         kept = archive.read("app/console_capture.log").decode()
     assert kept == "World.TickEntities=41.2ms(x100,max=99.0)\n"
-    for token in ("Alice", "203.0.113.7", "198.51.100.9", "2026-08-23"):
+    for token in ("Alice", "203.0.113.7", "198.51.100.9", "2026-08-23", "2026-12-21"):
         assert token not in kept
 
 
@@ -5103,8 +5105,13 @@ def test_app_scrape_session_persists_only_command_responses() -> None:
                     b"2026-08-23T10:00:00 42.0 INF Player 'Bob' joined "
                     b"[198.51.100.9] steamid=76561198"
                 )
+                conn.sendall(
+                    b"000002\n"
+                    b"2026-12-21T16:37:10 37.822 EXC [Telnet] NetworkIOError: "
+                    b"IOException for 198.51.100.9\n"
+                )
                 received.append(conn.recv(1024))  # apm dump
-                conn.sendall(b"000002\nGmUpdate=5.0ms(x100,max=9.0)\n")
+                conn.sendall(b"GmUpdate=5.0ms(x100,max=9.0)\n")
         except OSError:
             pass
 
@@ -5136,6 +5143,8 @@ def test_app_scrape_session_persists_only_command_responses() -> None:
         "Bob",
         "198.51.100.9",
         "76561198000000002",
+        "2026-12-21",
+        "NetworkIOError",
     ):
         assert leaked not in text
 
