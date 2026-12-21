@@ -468,7 +468,7 @@ major.
 
 ## Unreleased - bridge mod
 
-## 3.4.0 - bridge mod - 2026-12-21
+## 3.4.0 (tag v3.4.0) - bridge mod - 2026-12-21
 
 Minor for the target-build move. The telemetry schema `7dtd.apm.app.v3` and the response
 contract are unchanged.
