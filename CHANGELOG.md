@@ -41,6 +41,10 @@ and the next shipped bridge after 2.2.3 was 2.3.0.
 
 ## Unreleased - host CLI
 
+- `make lint-webui` type checks and lints the WebMod source with Bun 1.5's `bun check` and
+  `bun lint` under the same rules, replacing the oxlint and oxlint-tsgolint downloads. tsc still
+  compiles the shipped `bundle.js`. CI pins Bun 1.5.0.
+
 ## 2.4.3 - host CLI - 2026-12-21
 
 - Retarget the documented build and the bridge verification notes to the V3.5.0 (b16)

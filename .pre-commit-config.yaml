@@ -2,11 +2,11 @@
 # restating a command, so the commit-time check and CI's `make check-ci` can
 # never drift into two rule sets. `language: system` keeps pre-commit from
 # provisioning its own analyzers: the versions are the ones `uv sync --locked`
-# and the pinned shellcheck/oxlint/tsc installs resolve, which is also what CI
+# and the pinned shellcheck/bun/tsc installs resolve, which is also what CI
 # runs.
 #
 # Commit-time hooks are the fast always-available gates. The two that need
-# tools a contributor may not have (bunx + tsc for the WebMod, java + vnu for
+# tools a contributor may not have (bun for the WebMod, java + vnu for
 # rendered HTML) and the pytest suite are pre-push, so a missing optional
 # toolchain never blocks a commit while still blocking a push.
 #
@@ -45,11 +45,11 @@ repos:
         pass_filenames: false
         types: [shell]
       - id: webui
-        name: tsc + oxlint + bundle freshness (make lint-webui)
+        name: bun check + bun lint + bundle freshness (make lint-webui)
         entry: make lint-webui
         language: system
         pass_filenames: false
-        # tool_versions.sh holds the tsc/oxlint/vnu pins these checks run
+        # tool_versions.sh holds the tsc/lint plugin/vnu pins these checks run
         # under, so bumping a pin has to re-run them; without it a pin bump
         # pushes clean and only CI sees the new verdicts.
         files: ^bridge/ApmBridge/WebMod/|^scripts/lint-webui\.sh$|^scripts/build_bridge\.sh$|^scripts/lib/tool_versions\.sh$

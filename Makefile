@@ -19,7 +19,7 @@ help:
 	@echo "  make lint           ruff over tools/, scripts/, plans/, tests/"
 	@echo "  make lint-shell     shellcheck (needs the shellcheck binary)"
 	@echo "  make lint-html      Nu HTML checker over rendered reports (needs bunx + java)"
-	@echo "  make lint-webui     tsc + oxlint + bundle freshness (needs bunx)"
+	@echo "  make lint-webui     bun check + bun lint + bundle freshness (needs bun 1.5)"
 	@echo "  make format         ruff format tools/ scripts/ plans/ tests/   |   make format-check to verify"
 	@echo "  make typecheck      ty check"
 	@echo "  make check          full local gate = lint, lint-shell, lint-html, lint-webui, format-check, typecheck, test, check-bt"

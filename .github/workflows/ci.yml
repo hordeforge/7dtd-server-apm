@@ -42,13 +42,13 @@ jobs:
       # visible in the log instead of silently changing the verdict.
       - run: sudo apt-get update && sudo apt-get install -y shellcheck
       - run: uv sync --locked
-      # The lint scripts run oxlint, tsc and vnu through bunx at pinned
-      # versions; the runner preinstalls node, but not bun.
+      # The lint scripts run bun check and bun lint, and tsc and vnu through
+      # bunx at pinned versions; the runner preinstalls node, but not bun.
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           # Pinned like the tools it runs; unpinned, every run picks up
           # whatever bun released that day.
-          bun-version: "1.4.2"
+          bun-version: "1.5.0"
       - run: make check-ci
         # check-bt needs a host kernel; see Makefile check-ci
 

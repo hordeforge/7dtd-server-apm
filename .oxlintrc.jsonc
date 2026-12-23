@@ -1,5 +1,5 @@
 {
-  // oxlint config for the WebMod TypeScript source (bridge/ApmBridge/WebMod/
+  // bun lint config for the WebMod TypeScript source (bridge/ApmBridge/WebMod/
   // bundle.ts, scripts/lint-webui.sh, `make lint-webui`).
   //
   // Target: bundle.ts, compiled by tsc (WebMod/tsconfig.json, pinned
@@ -42,8 +42,7 @@
   //
   // Type-aware: options.typeAware runs the strict preset's typescript/* rules
   // that need real type info (no-unsafe-*, strict-boolean-expressions,
-  // no-floating-promises, prefer-nullish-coalescing, ...). lint-webui.sh
-  // installs the separate oxlint-tsgolint binary and puts it on PATH. The
+  // no-floating-promises, prefer-nullish-coalescing, ...). The
   // tsconfig is strict (strictNullChecks): several of these rules refuse to
   // run without it. The payload is untyped runtime JSON, so the boundary casts
   // in the shape guards carry documented disable comments instead of an any

@@ -6,13 +6,11 @@
 : "${TSC_VERSION:=5.9.3}"
 export TSC_VERSION
 
-# WebMod lint stack (scripts/lint-webui.sh). Pinned as versions, not a
+# Plugins bun lint loads (scripts/lint-webui.sh). Pinned as versions, not a
 # lockfile: the repo deliberately tracks no package.json/node_modules.
-: "${OXLINT_VERSION:=1.79.0}"
 : "${OXLINT_STANDARDS_VERSION:=0.8.1}"
-: "${OXLINT_TSGOLINT_VERSION:=7.0.2001}"
 : "${OXLINT_PLUGINS_VERSION:=1.79.0}"
-export OXLINT_VERSION OXLINT_STANDARDS_VERSION OXLINT_TSGOLINT_VERSION OXLINT_PLUGINS_VERSION
+export OXLINT_STANDARDS_VERSION OXLINT_PLUGINS_VERSION
 
 # Vendored anti-slop plugin source, fetched from a commit tarball outside any
 # registry, so the tarball carries no publisher integrity metadata. The SHA
