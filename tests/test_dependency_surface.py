@@ -25,7 +25,7 @@ PYTHON_ROOTS = ("tools", "scripts", "plans", "tests")
 # or it is dead weight on every install and every `uv sync`.
 NOT_IMPORTED_BY_DESIGN: dict[str, str] = {
     "hatchling": "PEP 517 build backend; the build frontend imports it, repo source never does",
-    "ty": "console script run as `uv run ty check`, never imported by name",
+    "ty": "run by `uv check` (make typecheck), never imported by name",
     "ruff": "console script run as `uv run ruff`, never imported by name",
     "pytest-cov": "pytest plugin discovered through its entry point, never imported by name",
     "types-psutil": "stub-only distribution; it types the psutil runtime dep and ships no module",

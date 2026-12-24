@@ -33,7 +33,7 @@ repos:
         pass_filenames: false
         types: [python]
       - id: ty
-        name: ty check (make typecheck)
+        name: uv check (make typecheck)
         entry: make typecheck
         language: system
         pass_filenames: false

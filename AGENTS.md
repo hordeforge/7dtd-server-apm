@@ -133,4 +133,4 @@ Method: [`re-methodology.md`](../7dtd-engine-research/docs/meta/re-methodology.m
 
 ## Python type checking
 
-Use `ty` for local Python type checking. Run `uvx ty check` on the relevant paths from the project root, or `uv run ty check` if the project already pins `ty`.
+Use `uv check` for local Python type checking. It runs the `ty` version pinned in `uv.lock` over the paths in `[tool.ty.src]`.

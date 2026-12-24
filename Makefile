@@ -7,6 +7,7 @@ DS ?= $(or $(SEVENDTD_DS_DIR),$(shell APM_LIB_DIR="$(ROOT)/scripts/lib" . "$(ROO
 # pyproject.toml drifted from uv.lock; dependency updates must go through
 # `uv lock` explicitly.
 UV := env UV_CACHE_DIR=$(ROOT)/.uv-cache uv run --locked --project $(ROOT)
+UV_CHECK := env UV_CACHE_DIR=$(ROOT)/.uv-cache uv check --locked --preview-features check-command --project $(ROOT)
 
 .DEFAULT_GOAL := help
 
@@ -21,7 +22,7 @@ help:
 	@echo "  make lint-html      Nu HTML checker over rendered reports (needs bunx + java)"
 	@echo "  make lint-webui     bun check + bun lint + bundle freshness (needs bun 1.5)"
 	@echo "  make format         ruff format tools/ scripts/ plans/ tests/   |   make format-check to verify"
-	@echo "  make typecheck      ty check"
+	@echo "  make typecheck      uv check (ty)"
 	@echo "  make check          full local gate = lint, lint-shell, lint-html, lint-webui, format-check, typecheck, test, check-bt"
 	@echo "  make check-ci       exactly what CI runs (= check minus check-bt)"
 	@echo "  make check-bt       bpftrace --dry-run over every probe (needs bpftrace + sudo -n; skips visibly)"
@@ -57,7 +58,7 @@ format:
 format-check:
 	$(UV) ruff format --check tools scripts plans tests
 typecheck:
-	$(UV) ty check
+	$(UV_CHECK)
 check: lint lint-shell lint-html lint-webui format-check typecheck test check-bt
 # CI variant: GitHub Actions runners cannot validate bpftrace probes (no host
 # kernel access), so check-bt stays a local gate.
