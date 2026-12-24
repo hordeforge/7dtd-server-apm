@@ -76,6 +76,10 @@ exclude = ["tools/apm_suite/tests"]
 include = ["tools/apm_suite", "/pyproject.toml", "/README.md", "/LICENSE", "/CHANGELOG.md"]
 exclude = ["tools/apm_suite/tests"]
 
+[tool.uv]
+# `make` type checks with `uv check`, which older releases do not have.
+required-version = ">=0.14.0"
+
 [tool.ruff]
 target-version = "py311"
 line-length = 100
